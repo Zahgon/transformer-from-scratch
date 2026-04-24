@@ -31,4 +31,4 @@ class Transformer(nn.Module):
         )
 
     def forward(self, src: Tensor, tgt: Tensor) -> Tensor:
-        return self.decoder(tgt, self.encoder(src))
+        pass

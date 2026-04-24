@@ -32,9 +32,7 @@ class TransformerDecoderLayer(nn.Module):
         )
 
     def forward(self, tgt: Tensor, memory: Tensor) -> Tensor:
-        tgt = self.attention_1(tgt, tgt, tgt)
-        tgt = self.attention_2(tgt, memory, memory)
-        return self.feed_forward(tgt)
+        pass
 
 
 class TransformerDecoder(nn.Module):
@@ -56,9 +54,4 @@ class TransformerDecoder(nn.Module):
         self.linear = nn.Linear(dim_model, dim_model)
 
     def forward(self, tgt: Tensor, memory: Tensor) -> Tensor:
-        seq_len, dimension = tgt.size(1), tgt.size(2)
-        tgt += position_encoding(seq_len, dimension)
-        for layer in self.layers:
-            tgt = layer(tgt, memory)
-
-        return torch.softmax(self.linear(tgt), dim=-1)
+        pass

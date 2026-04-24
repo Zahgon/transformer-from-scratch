@@ -26,8 +26,7 @@ class TransformerEncoderLayer(nn.Module):
         )
 
     def forward(self, src: Tensor) -> Tensor:
-        src = self.attention(src, src, src)
-        return self.feed_forward(src)
+        pass
 
 
 class TransformerEncoder(nn.Module):
@@ -48,9 +47,4 @@ class TransformerEncoder(nn.Module):
         )
 
     def forward(self, src: Tensor) -> Tensor:
-        seq_len, dimension = src.size(1), src.size(2)
-        src += position_encoding(seq_len, dimension)
-        for layer in self.layers:
-            src = layer(src)
-
-        return src
+        pass
